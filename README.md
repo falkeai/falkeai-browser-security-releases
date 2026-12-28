@@ -1,17 +1,17 @@
-# FalkeAI Browser Security releases
+# FalkeAI Browser Agent releases
 
-## Configure automatic Chrome updates
+This repository hosts signed browser extension releases and the update manifest used by managed installations.
 
-Chrome checks the update manifest for extensions that were packaged with an `update_url`. Add this field to the extension's `manifest.json` **before packing the CRX**:
+## Automatic updates
+
+The extension package must include an `update_url` in its `manifest.json` before it is packed:
 
 ```json
-"update_url": "https://raw.githubusercontent.com/falkeai/falkeai-browser-security-releases/main/updates.xml"
+"update_url": "https://<release-host>/updates.xml"
 ```
 
-Keep using the same private `.pem` key when packing every release. It preserves the extension ID. Never commit or publish the `.pem` file.
+For each release, update [`updates.xml`](updates.xml) with the packaged extension version and the HTTPS download URL for its CRX. The version in the XML must match the version in the CRX manifest.
 
-The update manifest is [updates.xml](updates.xml). For each release, update its `version` to the exact `version` in the packaged `manifest.json`, and point `codebase` at the downloadable CRX. The current committed CRX is named `falkeai-browser-agent-v2.2.18.crx`, while its embedded manifest reports version `2.2.21`; the update manifest currently reflects the embedded version. Keep the tag, asset filename, and packaged version aligned in future releases.
+Keep the signing key secure and use the same key for releases that must retain the same extension ID. Do not add private keys, credentials, or internal deployment details to this repository.
 
-Chrome on Windows and macOS only allows self-hosted extensions through enterprise policies. Linux has a manual self-hosting path. See [Chrome's distribution guide](https://developer.chrome.com/docs/extensions/how-to/distribute) and [self-hosting guide](https://developer.chrome.com/docs/extensions/how-to/distribute/host-on-linux).
-
-The current CRX does not contain an `update_url`, so publishing `updates.xml` alone will not enable automatic updates for copies already installed from that CRX. Repack with the field included, then distribute that package through the supported installation path.
+The update manifest and CRX must be reachable by the target browsers without an interactive sign-in. Self-hosted extension installation and update behavior depends on browser and organization policy.
