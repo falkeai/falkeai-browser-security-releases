@@ -2,7 +2,7 @@
 <gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
   <app appid="kjlfgipmgkpacemhakompfblnaoeoljm">
     <updatecheck
-      codebase="https://raw.githubusercontent.com/falkeai/falkeai-browser-security-releases/main/falkeai-browser-agent-v2.2.21.crx"
+      codebase="https://github.com/falkeai/falkeai-browser-security-releases/releases/download/v2.2.21/falkeai-browser-agent.crx"
       version="2.2.21" />
   </app>
 </gupdate>

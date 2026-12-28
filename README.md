@@ -1,17 +1,23 @@
 # FalkeAI Browser Agent releases
 
-This repository hosts signed browser extension releases and the update manifest used by managed installations.
+The `main` branch contains update feeds and release automation. Signed `.crx` packages live as assets on versioned GitHub Releases.
 
-## Automatic updates
+## Release flow
 
-The extension package must include an `update_url` in its `manifest.json` before it is packed:
+Run the signed enterprise release from the source repository's Actions workflow. It builds the enterprise CRX, creates a versioned GitHub Release here, and uploads the asset as `falkeai-browser-agent.crx`. Publishing that release triggers this repository's workflow, which checks the package version and extension ID, then updates the channel feed.
+
+Stable clients use [`updates.xml`](updates.xml), which mirrors [`channels/stable.xml`](channels/stable.xml). Beta clients can use [`channels/beta.xml`](channels/beta.xml). The extension manifest's `update_url` remains:
 
 ```json
-"update_url": "https://<release-host>/updates.xml"
+"update_url": "https://raw.githubusercontent.com/falkeai/falkeai-browser-security-releases/main/updates.xml"
 ```
 
-For each release, update [`updates.xml`](updates.xml) with the packaged extension version and the HTTPS download URL for its CRX. The version in the XML must match the version in the CRX manifest.
+Each release asset gets a permanent versioned URL. For example:
 
-Keep the signing key secure and use the same key for releases that must retain the same extension ID. Do not add private keys, credentials, or internal deployment details to this repository.
+```text
+https://github.com/falkeai/falkeai-browser-security-releases/releases/download/v2.2.23/falkeai-browser-agent.crx
+```
 
-The update manifest and CRX must be reachable by the target browsers without an interactive sign-in. Self-hosted extension installation and update behavior depends on browser and organization policy.
+The asset's manifest version must match the Git tag version. Use the signing key for the extension ID already in the feed; keep private signing keys out of Git and GitHub Release assets.
+
+Stable releases update `updates.xml`. Prereleases update `channels/beta.xml`; beta builds must include the beta feed URL in their packaged manifest.
