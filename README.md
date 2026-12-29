@@ -10,6 +10,8 @@ If Actions cannot run, a signed CRX can be published manually by committing it t
 
 Stable clients use [`updates.xml`](updates.xml), which mirrors [`channels/stable.xml`](channels/stable.xml). Beta clients can use [`channels/beta.xml`](channels/beta.xml). The extension manifest's `update_url` remains:
 
+The enterprise extension ID is `kjlfgipmgkpacemhakompfblnaoeoljm`. The CRX signing key must continue to produce this ID so installed clients accept updates.
+
 ```json
 "update_url": "https://raw.githubusercontent.com/falkeai/falkeai-browser-security-releases/main/updates.xml"
 ```
