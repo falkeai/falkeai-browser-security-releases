@@ -6,9 +6,9 @@ The `main` branch contains update feeds and release automation. Signed `.crx` pa
 
 Run the signed enterprise release from the source repository's Actions workflow. It builds the enterprise CRX, creates a versioned GitHub Release here, and uploads the asset as `falkeai-browser-agent.crx`. Publishing that release triggers this repository's workflow, which checks the package version and extension ID, then updates the channel feed.
 
-If Actions cannot run, a signed CRX can be published manually by committing it to `main` with a versioned filename such as `falkeai-browser-agent-v2.2.21.crx`, then updating `channels/stable.xml` and `updates.xml` to point to its `raw.githubusercontent.com` URL. This manual path updates the extension feed but does not create a GitHub Release or a `/releases/download/...` asset. Use only a CRX produced by the enterprise signing process; its manifest version must match the feed version and its signing key must match the extension ID below.
+If Actions cannot run, create the signed CRX on a Mac by running `bash scripts/package-enterprise-crx-manual.sh` in the source repository; it prompts for the existing PEM key path and destination folder. Then commit the CRX here with a versioned filename such as `falkeai-browser-agent-v2.2.21.crx`, and update `channels/stable.xml` and `updates.xml` to point to its `raw.githubusercontent.com` URL. This manual path updates the extension feed but does not create a GitHub Release or a `/releases/download/...` asset. Use only a CRX produced by the enterprise signing process; its manifest version must match the feed version and its signing key must match the extension ID below.
 
-Jio deployments need a CRX built with the Jio permission and a feed that serves that Jio CRX. Do not point Jio at the stable feed while it serves the regular enterprise package.
+The enterprise package is Jio-targeted and includes the Jio browser permission. The stable feed should point to a signed CRX built by the default enterprise build. Rebuild and sign the enterprise package before publishing updates; older CRXs do not gain the Jio permission just because the feed points to them.
 
 Stable clients use [`updates.xml`](updates.xml), which mirrors [`channels/stable.xml`](channels/stable.xml). Beta clients can use [`channels/beta.xml`](channels/beta.xml). The extension manifest's `update_url` remains:
 
