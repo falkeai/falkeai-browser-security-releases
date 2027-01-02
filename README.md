@@ -28,8 +28,20 @@ The asset's manifest version must match the Git tag version. Use the signing key
 
 Stable releases update `updates.xml`. Prereleases update `channels/beta.xml`; beta builds must include the beta feed URL in their packaged manifest.
 
+## Chrome install error: `CRX_REQUIRED_PROOF_MISSING`
+
+The enterprise CRX is signed with FalkeAI's extension key, not Google's Chrome Web Store key. The CRX itself is CRX3 and includes a developer proof for the extension ID above. `CRX_REQUIRED_PROOF_MISSING` can appear if Chrome is asked to install the `.crx` directly instead of fetching it through the managed self-hosted update flow.
+
+In Google Admin Console, add the extension by ID, choose **From a custom URL**, and set that URL to the update manifest (`updates.xml` for stable), then select **Force install**. Do not enter the `.crx` asset URL there: Chrome expects the XML update manifest, whose `codebase` points to the CRX. The current stable manifest URL is:
+
+```text
+https://raw.githubusercontent.com/falkeai/falkeai-browser-security-releases/main/updates.xml
+```
+
+Chrome Enterprise's [self-hosted extension instructions](https://support.google.com/chrome/a/answer/9867568) describe this setup. On the managed client, check `chrome://policy` for policy errors and `chrome://extensions` for the install status after policy sync.
+
 For the manual Git path, the stable feed URL instead points directly to the versioned file committed on `main`, for example:
 
 ```text
-https://raw.githubusercontent.com/falkeai/falkeai-browser-security-releases/main/falkeai-browser-agent-v2.2.21.crx
+https://raw.githubusercontent.com/falkeai/falkeai-browser-security-releases/main/falkeai-browser-agent-v2.2.28.crx
 ```
